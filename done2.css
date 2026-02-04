@@ -456,59 +456,104 @@ input:focus, select:focus, textarea:focus {
 #alerts-list li strong {
   font-weight: bold;
 }
-/* ================================
-   Mobile Optimization Overrides
-================================== */
-@media (max-width: 600px) {
-  /* 1. Fix Layout Overflow */
-  .layout {
-    flex-direction: column;
-    overflow-y: auto; /* Allow the whole page to scroll */
+/* ============================================================
+   ULTIMATE MOBILE FIX (Copy & Replace your bottom section)
+============================================================ */
+@media (max-width: 768px) {
+  /* 1. UNLOCK SCROLLING: Essential for content visibility */
+  html, body, .app, .layout {
+    height: auto !important;
+    min-height: 100vh;
+    overflow: visible !important;
+    display: block !important; /* Disables flex that hides content */
   }
 
-  .left {
-    width: 100%;
-    order: 2; /* Move sidebar below main content */
-    overflow-y: visible; 
-  }
-
-  .main {
-    order: 1;
-    padding: 12px; /* Less padding on small screens */
-    overflow-y: visible;
-  }
-
-  /* 2. Fix the Calendar (Crucial!) */
-  .cal-head, .calendar {
-    grid-template-columns: repeat(7, 1fr);
-    font-size: 0.7em; /* Shrink font to prevent breaking layout */
-  }
-
-  .calendar div {
-    padding: 6px 2px; /* Smaller touch targets for dates */
-  }
-
-  /* 3. Force Grids and Rows to Stack */
-  .grid2, .row {
-    grid-template-columns: 1fr;
-    flex-direction: column;
-  }
-
-  /* 4. Make Tables Scrollable */
-  #performance-table {
-    display: block;
-    overflow-x: auto; /* Adds horizontal scroll to the table only */
-    white-space: nowrap;
-  }
-
-  /* 5. Adjust Header for tiny screens */
+  /* 2. HEADER: Stack and center */
   .header {
-    padding: 10px;
+    flex-direction: column;
+    height: auto;
+    padding: 15px;
+    gap: 10px;
+    text-align: center;
+  }
+  
+  .header-right {
+    width: 100%;
+    justify-content: center;
     flex-wrap: wrap;
+  }
+
+  .tagline { display: none; } /* Saves space */
+
+  /* 3. MAIN CONTENT: Ensure full width */
+  .main {
+    width: 100% !important;
+    padding: 15px !important;
+    overflow: visible !important;
+  }
+
+  /* 4. SIDEBAR/NAV: Turn into a clickable grid */
+  .left {
+    width: 100% !important;
+    padding: 15px;
+    background: var(--bg-alt);
+    border-top: 2px solid var(--primary);
+  }
+
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 items per row */
     gap: 10px;
   }
 
-  .tagline {
-    display: none; /* Hide tagline to save space */
+  /* 5. TABLES & CALENDARS: Prevent horizontal overflow */
+  #performance-table, 
+  .calendar, 
+  .cal-head {
+    display: block !important; /* Allows internal scrolling */
+    width: 100%;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap; /* Keeps data on one line so you can swipe */
+    border: 1px solid #eee;
+  }
+
+  .calendar, .cal-head {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(50px, 1fr)) !important;
+  }
+
+  /* 6. GRIDS & ROWS: Force everything to stack vertically */
+  .grid2, .row {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  .card, .left-card {
+    width: 100% !important;
+    margin-bottom: 15px;
+  }
+
+  /* 7. INPUTS & BUTTONS: Make them finger-friendly */
+  input, select, textarea, .btn {
+    width: 100% !important;
+    min-height: 48px; /* Standard touch size */
+    font-size: 16px !important; /* Prevents iOS auto-zoom */
+    margin: 5px 0;
+  }
+
+  /* 8. VIEWS: Ensure active view is visible */
+  .view.active {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* 9. TINY SCREEN FIX (< 400px) */
+@media (max-width: 400px) {
+  .nav {
+    grid-template-columns: 1fr; /* Stack menu items in 1 column */
   }
 }
